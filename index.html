@@ -1,97 +1,170 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RIDE UNLIMITED</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#080b09;color:#fff}
-header{height:75px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#101511;border-bottom:1px solid #26342a;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:#8cff65}
-nav a{color:#ddd;text-decoration:none;margin-left:25px;font-size:14px}
-nav a:hover{color:#8cff65}
-.hero{min-height:570px;padding:120px 10%;display:flex;align-items:center;background:linear-gradient(90deg,#080b09 5%,#080b09dd 48%,#080b0980),url('https://images.unsplash.com/photo-1544191696-15693072a1e5?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:650px}
-.tag{color:#8cff65;letter-spacing:4px;font-size:13px;font-weight:bold}
-h1{font-size:clamp(48px,8vw,88px);line-height:.98;margin:20px 0}
-h1 span{color:#8cff65}
-.hero p{color:#c3cbc5;line-height:1.7;font-size:17px;max-width:500px}
-.btn{display:inline-block;margin-top:30px;background:#8cff65;color:#081007;padding:15px 25px;border-radius:4px;text-decoration:none;font-weight:bold}
-section{padding:85px 10%}
-.section-tag{color:#8cff65;letter-spacing:3px;font-size:12px}
-h2{font-size:38px;margin:12px 0 30px}
-.about p{color:#b9c1bb;line-height:1.8;max-width:750px}
-.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.bike{background:#141b16;border:1px solid #29382c;border-radius:8px;overflow:hidden;transition:.25s}
-.bike:hover{transform:translateY(-7px);border-color:#8cff65}
-.bike img{width:100%;height:220px;object-fit:cover}
-.bike div{padding:22px}
-.bike h3{font-size:24px;margin-bottom:10px}
-.bike p{color:#b9c1bb;line-height:1.6}
-.status{background:#101711;text-align:center}
-.status p{color:#b9c1bb;line-height:1.7}
-.status strong{color:#8cff65}
-footer{padding:30px 10%;border-top:1px solid #26342a;color:#7e8980;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:600px){header{padding:0 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:90px 7%}section{padding:65px 7%}}
+body{background:#080d0b;color:white;font-family:Arial,sans-serif}
+:root{--green:#a4ff45}
+header{position:fixed;top:0;width:100%;z-index:5;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#080d0bee;border-bottom:1px solid #26352a}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:22px}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 9% 80px;background:linear-gradient(90deg,#050906ed,#05090680,transparent),url("main-menu.png") center/cover no-repeat}
+.content{max-width:620px}
+.tag{color:var(--green);letter-spacing:4px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(55px,9vw,100px);line-height:.95;margin:22px 0}
+h1 span{color:var(--green)}
+p{color:#bdc8bf;line-height:1.7}
+.btn{display:inline-block;margin-top:28px;padding:16px 35px;background:var(--green);color:#10170c;font-weight:bold;border:0;border-radius:4px;cursor:pointer;text-decoration:none}
+.btn:hover{background:white}
+section{padding:85px 9%}
+.dark{background:#0e1711}
+h2{font-size:clamp(32px,5vw,48px);margin:15px 0 25px}
+.label{color:var(--green);font-size:12px;letter-spacing:4px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.card{position:relative;overflow:hidden;border-radius:8px;background:#172019;min-height:300px}
+.card img{width:100%;height:330px;object-fit:cover;display:block;transition:.4s}
+.card:hover img{transform:scale(1.05)}
+.card-info{position:absolute;bottom:0;padding:25px;width:100%;background:linear-gradient(transparent,#000e)}
+.card-info h3{font-size:30px;margin-bottom:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+.gallery img{width:100%;height:200px;object-fit:cover;border-radius:6px}
+.box{background:#121c15;border:1px solid #ffffff20;padding:25px;border-radius:8px;margin-top:25px;max-width:650px}
+.box p{margin-top:10px}
+footer{padding:30px 9%;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aab5ac;font-size:13px}
+footer span{color:var(--green)}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#121c15;border:1px solid var(--green);padding:35px;border-radius:9px;max-width:420px;text-align:center}
+.modal-box h2{margin-top:0}
+.modal-box p{margin:15px 0 22px}
+.close{padding:12px 25px;background:transparent;color:white;border:1px solid white;border-radius:4px;cursor:pointer}
+@media(max-width:650px){
+ header{padding:15px 5%;flex-wrap:wrap;gap:14px}
+ nav{width:100%;overflow-x:auto;gap:18px}
+ nav a{white-space:nowrap;font-size:12px}
+ .hero{min-height:800px;padding:130px 7% 70px;background-position:60% center}
+ section{padding:65px 7%}
+ .cards{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img{height:140px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">RIDE <span>UNLIMITED</span></div>
 <nav>
-<a href="#about">O grze</a>
-<a href="#bikes">Rowery</a>
-<a href="#status">Status</a>
+<a href="#about">O GRZE</a>
+<a href="#bikes">ROWERY</a>
+<a href="#gallery">GALERIA</a>
+<a href="#news">AKTUALNOŚCI</a>
 </nav>
 </header>
 
 <main>
 <div class="hero">
-<div class="hero-content">
-<div class="tag">RIDE YOUR LIMITS</div>
-<h1>NO LIMITS.<br><span>JUST RIDE.</span></h1>
-<p>Odkryj świat ekstremalnej jazdy na rowerze. MTB, BMX, ogromne góry, skoki i triki. Twoja przygoda dopiero się zaczyna.</p>
-<a class="btn" href="#about">POZNAJ GRĘ</a>
+<div class="content">
+<div class="tag">RIDE WITHOUT LIMITS</div>
+<h1>RIDE<br><span>UNLIMITED</span></h1>
+<p>Odkrywaj ogromne tereny, pokonuj górskie trasy i wykonuj niesamowite triki. Twoja przygoda nie ma granic.</p>
+<button class="btn" onclick="openGame()">▶ GRAJ</button>
 </div>
 </div>
 
-<section class="about" id="about">
-<div class="section-tag">POZNAJ RIDE UNLIMITED</div>
-<h2>Więcej niż jazda.</h2>
-<p>Ride Unlimited to projekt gry rowerowej 3D, w której liczą się wolność, prędkość i umiejętności. Wskakuj na rower, eksploruj tereny i wykonuj niesamowite triki. Celem jest stworzenie realistycznego świata dla fanów MTB i BMX.</p>
+<section class="dark" id="about">
+<div class="label">POZNAJ NASZ ŚWIAT</div>
+<h2>Twoja jazda. Twoje zasady.</h2>
+<p>RIDE UNLIMITED to projekt realistycznej gry rowerowej 3D. MTB, BMX, eksploracja świata, skoki i widowiskowe triki.</p>
+<div class="cards">
+<div class="box"><h3>🏔️ Otwarty świat</h3><p>Góry, lasy, ścieżki i miejsca do odkrywania.</p></div>
+<div class="box"><h3>🎮 Realistyczna jazda</h3><p>Różne rowery, trasy i swoboda jazdy.</p></div>
+</div>
 </section>
 
 <section id="bikes">
-<div class="section-tag">WYBIERZ SWÓJ STYL</div>
-<h2>Dwa rowery. Jedna pasja.</h2>
-<div class="bikes">
-<div class="bike">
+<div class="label">WYBIERZ ROWER</div>
+<h2>MTB czy BMX?</h2>
+<div class="cards">
+<div class="card">
 <img src="https://www.velo-cargo.net/storage/556075/conversions/pourquoi-choisir-un-velo-de-montagne-tout-suspendu-specialized-s-works-pour-vos-sorties-en-sentier-full.webp" alt="Rower MTB">
-
-<div><h3>MTB</h3><p>Górskie trasy, szybkie zjazdy, skoki i techniczne przeszkody.</p></div>
+<div class="card-info"><h3>MTB</h3><p>Górskie zjazdy, leśne trasy i wielkie skoki.</p></div>
 </div>
-<div class="bike">
+<div class="card">
 <img src="https://www.linexo.de/sites/default/files/styles/1x1_1000/public/media-images/bmx-1.jpeg.webp?itok=6AVQKQmy" alt="Rower BMX">
-
-<div><h3>BMX</h3><p>Triki, kreatywność i pełna kontrola nad rowerem.</p></div>
+<div class="card-info"><h3>BMX</h3><p>Skateparki, rampy i widowiskowe triki.</p></div>
 </div>
 </div>
 </section>
 
-<section class="status" id="status">
-<div class="section-tag">CO DALEJ?</div>
-<h2>Gra jest w produkcji.</h2>
-<p><strong>COMING SOON</strong><br>Pracujemy nad stworzeniem świata Ride Unlimited.<br>Więcej informacji już wkrótce.</p>
+<section class="dark" id="gallery">
+<div class="label">ZOBACZ ŚWIAT GRY</div>
+<h2>Galeria</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1544191696-15693072a2c2?w=700" alt="Rowerowa trasa">
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=700" alt="Jazda na rowerze">
+<img src="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?w=700" alt="Rower w terenie">
+</div>
+</section>
+
+<section id="news">
+<div class="label">CO NOWEGO?</div>
+<h2>Aktualności</h2>
+<div class="box">
+<h3>RIDE UNLIMITED jest w produkcji!</h3>
+<p>Pracujemy nad światem gry, rowerami i mechaniką jazdy. Kolejne informacje już wkrótce.</p>
+</div>
+</section>
+
+<section class="dark">
+<div class="label">POSTĘP PRODUKCJI</div>
+<h2>Budujemy grę</h2>
+<div class="box">
+<h3>Wczesny etap projektu</h3>
+<div style="height:8px;background:#29342b;border-radius:10px;margin:20px 0">
+<div style="height:8px;width:10%;background:#a4ff45;border-radius:10px"></div>
+</div>
+<p>Strona internetowa jest gotowa. Gra 3D jest w trakcie planowania.</p>
+</div>
+</section>
+
+<section class="play-section" id="game" style="text-align:center">
+<div class="label">GOTOWY NA JAZDĘ?</div>
+<h2>RIDE UNLIMITED</h2>
+<p>Gra jest jeszcze w produkcji. Przycisk uruchamiania gry będzie dostępny, gdy przygotujemy pierwszą grywalną wersję.</p>
+<button class="btn" onclick="openGame()">▶ GRAJ</button>
 </section>
 </main>
 
 <footer>
-<span>© 2026 RIDE UNLIMITED</span>
-<span>RIDE YOUR LIMITS.</span>
+<strong>RIDE <span>UNLIMITED</span></strong>
+<p>© 2026 RIDE UNLIMITED. Wszystkie prawa zastrzeżone.</p>
 </footer>
+
+<div class="modal" id="gameModal" onclick="closeGame(event)">
+<div class="modal-box">
+<h2>🚵 Gra w produkcji</h2>
+<p>Pracujemy nad RIDE UNLIMITED. Pierwsza wersja gry nie jest jeszcze gotowa do uruchomienia.</p>
+<button class="close" onclick="closeGame()">ZAMKNIJ</button>
+</div>
+</div>
+
+<script>
+function openGame(){
+ document.getElementById("gameModal").classList.add("show");
+}
+function closeGame(event){
+ if(!event || event.target.id==="gameModal" || event.target.tagName==="BUTTON"){
+  document.getElementById("gameModal").classList.remove("show");
+ }
+}
+</script>
 </body>
 </html>
